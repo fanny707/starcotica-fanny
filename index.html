@@ -1985,10 +1985,11 @@
             <h3>CONFIGURA TU PROYECTO</h3>
             <p>Completa los parámetros para generar una cotización formal y desglose de tiempos en menos de 24 horas.</p>
 
-            <!-- IMPORTANTE PARA FANNY:
-                 Cambia "TU_CODIGO" por tu código real de Formspree (por ejemplo: https://formspree.io/f/abcd1234)
-                 para que las cotizaciones lleguen a starcotica@gmail.com -->
-            <form class="brief-form" action="https://formspree.io/f/TU_CODIGO" method="POST">
+            <!-- Formulario conectado a Formspree (starcotica@gmail.com) -->
+            <form class="brief-form" action="https://formspree.io/f/xvkrppwv" method="POST">
+              <!-- Campo trampa antispam (honeypot) de Formspree: los humanos no lo ven ni lo llenan -->
+              <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;">
+              <input type="hidden" name="_subject" value="Nueva cotización desde STARCOTICA">
               <div class="form-row-2">
                 <div class="field">
                   <label for="nombre">¿Quién eres o qué marca? *</label>
