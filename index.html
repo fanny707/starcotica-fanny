@@ -1,0 +1,1683 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STARCÓTICA — Fanny Valenzuela | Diseño Gráfico, Fotografía &amp; Audiovisual</title>
+  <meta name="description" content="STARCÓTICA Studio por Fanny Valenzuela: caos visual, expresión y experimentación. Diseño gráfico, fotografía editorial, producción audiovisual y artes plásticas.">
+  <link rel="icon" type="image/svg+xml" href="img/logo-starcotica.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #211748;
+      --bg-deep: #0f0337;
+      --card: #1d1344;
+      --card-2: #2c2253;
+      --border: #372d5f;
+      --pink: #fa5fbd;
+      --pink-soft: #ffafd7;
+      --pink-ink: #640046;
+      --green: #42e27a;
+      --green-bright: #64ff93;
+      --blue: #b6c8e0;
+      --blue-light: #d2e4fc;
+      --blue-ink: #203244;
+      --text: #e6deff;
+      --text-muted: #dcbfcb;
+      --display: 'Syne', system-ui, sans-serif;
+      --mono: 'Space Mono', ui-monospace, monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 3px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--display);
+      color: var(--text);
+      line-height: 1.02;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 24px;
+      font-family: var(--mono);
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border: 2px solid transparent;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .btn-pink {
+      background: var(--pink);
+      color: var(--pink-ink);
+      box-shadow: 4px 4px 0 var(--bg-deep);
+    }
+
+    .btn-pink:hover {
+      background: var(--pink-soft);
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 var(--bg-deep);
+    }
+
+    .btn-dark {
+      background: var(--bg-deep);
+      color: var(--blue);
+      border-color: var(--border);
+    }
+
+    .btn-dark:hover {
+      border-color: var(--pink-soft);
+      color: var(--text);
+    }
+
+    .btn-blue {
+      background: var(--blue);
+      color: var(--blue-ink);
+    }
+
+    .btn-blue:hover {
+      background: var(--blue-light);
+    }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(33, 23, 72, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 2px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .brand img {
+      height: 36px;
+      width: auto;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .main-nav a {
+      padding: 8px 14px;
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .main-nav a:hover,
+    .main-nav a.active {
+      background: var(--border);
+      color: var(--pink-soft);
+    }
+
+    .header-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avail-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      color: var(--blue);
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .avail-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 9999px;
+      background: var(--green);
+    }
+
+    .header-cta {
+      min-height: 42px;
+      padding: 8px 18px;
+      font-size: 0.8125rem;
+    }
+
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 44px;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-deep);
+      border: 2px solid var(--pink);
+      color: var(--pink-soft);
+    }
+
+    .mobile-nav {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      padding: 16px 24px 24px;
+      background: var(--bg-deep);
+      border-bottom: 2px solid var(--border);
+    }
+
+    .mobile-nav.open {
+      display: flex;
+    }
+
+    .mobile-nav a {
+      padding: 12px 14px;
+      background: var(--card);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* 1. HERO CÓSMICO */
+    .hero {
+      position: relative;
+      padding: 128px 0 72px;
+      background:
+        radial-gradient(circle at 18% 25%, rgba(255, 175, 215, 0.14), transparent 36%),
+        radial-gradient(circle at 82% 70%, rgba(182, 200, 224, 0.14), transparent 38%),
+        var(--bg);
+      overflow: hidden;
+    }
+
+    .hero-title {
+      font-size: clamp(2.5rem, 6.8vw, 5.2rem);
+      font-weight: 800;
+      line-height: 0.96;
+      margin-bottom: 32px;
+    }
+
+    .word-green { color: var(--green); }
+    .word-pink { color: var(--pink-soft); }
+    .word-grad {
+      background: linear-gradient(90deg, #e6deff 0%, #ffafd7 50%, #b6c8e0 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .word-neon {
+      color: var(--pink);
+      display: block;
+      font-size: clamp(1.9rem, 5vw, 3.85rem);
+      margin-top: 6px;
+    }
+
+    .hero-bottom-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .manifesto-box {
+      max-width: 560px;
+      background: var(--bg-deep);
+      border: 2px solid var(--border);
+      padding: 22px 26px;
+      box-shadow: 6px 6px 0 var(--card-2);
+    }
+
+    .manifesto-box p {
+      font-size: 1.0625rem;
+      color: var(--text);
+    }
+
+    /* Marquee */
+    .marquee-wrap {
+      background: var(--blue);
+      color: var(--blue-ink);
+      border-top: 2px solid var(--bg-deep);
+      border-bottom: 2px solid var(--bg-deep);
+      padding: 12px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      gap: 24px;
+      font-weight: 700;
+      font-size: 1.0625rem;
+      letter-spacing: 0.04em;
+      animation: marquee 24s linear infinite;
+    }
+
+    .marquee-star {
+      color: var(--pink-ink);
+    }
+
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* About & Featured */
+    .section {
+      padding: 84px 0;
+    }
+
+    .section-title-lg {
+      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+      font-weight: 800;
+      margin-bottom: 36px;
+    }
+
+    .about-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 32px;
+      padding: 28px;
+      margin-bottom: 28px;
+    }
+
+    .about-media {
+      position: relative;
+      background: var(--bg-deep);
+      overflow: hidden;
+    }
+
+    .about-media img {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+    }
+
+    .name-stamp {
+      position: absolute;
+      bottom: 14px;
+      left: 14px;
+      padding: 6px 12px;
+      background: rgba(15, 3, 55, 0.9);
+      color: var(--green-bright);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .about-info {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .role-tag {
+      display: inline-block;
+      padding: 5px 12px;
+      background: var(--card-2);
+      color: var(--pink-soft);
+      font-size: 0.75rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .file-kicker {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--blue);
+      margin-bottom: 6px;
+    }
+
+    .about-info h3 {
+      font-size: 2rem;
+      margin-bottom: 14px;
+    }
+
+    .about-info p {
+      color: var(--blue);
+      font-size: 1rem;
+      margin-bottom: 12px;
+    }
+
+    .collab-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 24px;
+    }
+
+    .collab-card {
+      background: var(--card-2);
+      border: 2px solid var(--border);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .collab-card.alt {
+      background: var(--card);
+    }
+
+    .collab-meta {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .badge-box {
+      padding: 4px 10px;
+      background: var(--bg-deep);
+      color: var(--blue);
+    }
+
+    .badge-box.light {
+      background: var(--blue);
+      color: var(--blue-ink);
+    }
+
+    .collab-card h3 {
+      font-size: 1.75rem;
+    }
+
+    .collab-card p {
+      color: var(--text-muted);
+      font-size: 0.9375rem;
+    }
+
+    .collab-photos-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .collab-photo-item {
+      position: relative;
+      background: var(--bg-deep);
+    }
+
+    .collab-photo-item img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+    }
+
+    .photo-label {
+      display: block;
+      padding: 6px 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+    }
+
+    .photo-label.pink { background: var(--pink); color: var(--pink-ink); }
+    .photo-label.green { background: var(--green); color: var(--blue-ink); }
+
+    .mural-img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      background: var(--bg-deep);
+    }
+
+    /* Supernova Banner */
+    .supernova-banner {
+      background: var(--card-2);
+      border: 2px solid var(--border);
+      padding: 48px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      margin-top: 40px;
+    }
+
+    .supernova-banner h2 {
+      font-size: clamp(2rem, 4vw, 3.25rem);
+      font-weight: 800;
+      margin: 12px 0;
+    }
+
+    .supernova-banner p {
+      color: var(--text-muted);
+    }
+
+    /* 2. PORTAFOLIO / ARCHIVO VISUAL */
+    .portfolio {
+      padding: 84px 0;
+      background: var(--bg-deep);
+      border-top: 2px solid var(--border);
+      border-bottom: 2px solid var(--border);
+    }
+
+    .portfolio-head {
+      margin-bottom: 32px;
+    }
+
+    .portfolio-head h2 {
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .portfolio-sub {
+      color: var(--blue-light);
+      font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+      font-family: var(--display);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .portfolio-desc {
+      color: var(--text-muted);
+      max-width: 780px;
+      margin-bottom: 28px;
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: 8px 16px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      transition: background-color 0.2s ease, color 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--pink);
+    }
+
+    .filter-btn.active {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: var(--pink-ink);
+    }
+
+    .search-box {
+      max-width: 420px;
+      margin-bottom: 32px;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      padding: 12px 16px;
+      color: var(--green);
+      font-family: var(--mono);
+      font-size: 16px;
+    }
+
+    .search-box input::placeholder {
+      color: rgba(66, 226, 122, 0.55);
+      font-size: 0.8125rem;
+    }
+
+    .workbench-grid {
+      display: grid;
+      grid-template-columns: 1.7fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .masonry-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .archive-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .archive-card:hover {
+      border-color: var(--pink);
+      transform: translateY(-3px);
+    }
+
+    .archive-card.hidden-card {
+      display: none;
+    }
+
+    .archive-thumb {
+      background: var(--bg);
+      height: 240px;
+      overflow: hidden;
+    }
+
+    .archive-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .archive-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .archive-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    .archive-sub {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--pink-soft);
+    }
+
+    .archive-body h3 {
+      font-size: 1.375rem;
+    }
+
+    .archive-body p {
+      font-size: 0.875rem;
+      color: var(--text-muted);
+      flex: 1;
+    }
+
+    .inspect-btn {
+      align-self: flex-start;
+      margin-top: 8px;
+      padding: 8px 14px;
+      background: var(--pink);
+      color: var(--pink-ink);
+      border: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .inspect-btn:hover {
+      background: var(--pink-soft);
+    }
+
+    /* Quick Inspector Aside */
+    .dossier-panel {
+      position: sticky;
+      top: 100px;
+      background: var(--bg);
+      border: 2px solid var(--pink);
+      padding: 20px;
+    }
+
+    .dossier-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 12px;
+      background: var(--card-2);
+      margin-bottom: 16px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .dossier-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      background: var(--bg-deep);
+      margin-bottom: 14px;
+    }
+
+    .dossier-tags {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .dossier-pill {
+      padding: 3px 10px;
+      background: var(--pink-soft);
+      color: var(--pink-ink);
+    }
+
+    .dossier-panel h3 {
+      font-family: var(--mono);
+      font-size: 1.125rem;
+      margin-bottom: 16px;
+    }
+
+    .spec-table {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 14px;
+      background: var(--bg-deep);
+      border: 1px solid var(--border);
+      margin-bottom: 18px;
+      font-size: 0.75rem;
+    }
+
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .spec-key {
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    /* 3. CONTACTO & FAQ */
+    .contact {
+      padding: 84px 0;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(250, 95, 189, 0.12), transparent 40%),
+        var(--bg);
+    }
+
+    .contact-hero {
+      margin-bottom: 48px;
+    }
+
+    .contact-hero h2 {
+      font-size: clamp(2.4rem, 5.2vw, 4.2rem);
+      font-weight: 800;
+      margin: 16px 0;
+    }
+
+    .contact-lead {
+      color: var(--green);
+      font-size: 1.0625rem;
+      max-width: 720px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 5fr 7fr;
+      gap: 32px;
+      align-items: start;
+      margin-bottom: 72px;
+    }
+
+    .wa-banner {
+      background: var(--blue);
+      color: var(--blue-ink);
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .wa-banner h3 {
+      color: var(--blue-ink);
+      font-size: 1.25rem;
+      margin: 8px 0 4px;
+    }
+
+    .wa-link-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 14px;
+      padding: 14px;
+      background: var(--bg-deep);
+      color: var(--blue-light);
+      font-weight: 700;
+      font-size: 1.0625rem;
+    }
+
+    .coord-card {
+      background: var(--bg-deep);
+      border: 2px solid var(--border);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .copy-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .copy-btn {
+      padding: 6px 12px;
+      background: var(--pink-soft);
+      color: var(--pink-ink);
+      border: none;
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .spec-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .spec-badge {
+      padding: 4px 10px;
+      background: var(--border);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--blue-light);
+    }
+
+    .sticker-note {
+      margin-top: 16px;
+      padding: 10px 14px;
+      background: var(--pink);
+      color: var(--pink-ink);
+      font-size: 0.75rem;
+      font-weight: 700;
+      display: inline-block;
+    }
+
+    /* Form */
+    .form-panel {
+      background: var(--bg-deep);
+      border: 2px solid var(--border);
+      padding: 36px;
+    }
+
+    .form-panel h3 {
+      font-size: 1.85rem;
+      margin: 6px 0 10px;
+    }
+
+    .form-panel > p {
+      color: var(--green);
+      font-size: 0.875rem;
+      margin-bottom: 24px;
+    }
+
+    .brief-form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .field label,
+    .field-legend {
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .field input[type="text"],
+    .field input[type="email"],
+    .field textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 2px solid var(--border);
+      padding: 14px 16px;
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: rgba(66, 226, 122, 0.45);
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--pink);
+    }
+
+    .field textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .proposal-fieldset {
+      border: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .proposal-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip-check {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 40px;
+      padding: 8px 14px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .chip-check input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .chip-check.checked,
+    .chip-check:has(input:checked) {
+      background: var(--pink);
+      border-color: var(--pink);
+      color: var(--pink-ink);
+    }
+
+    /* FAQ */
+    .faq-section {
+      background: var(--bg-deep);
+      border: 2px solid var(--border);
+      padding: 40px;
+    }
+
+    .faq-section h3 {
+      font-size: clamp(1.9rem, 3.8vw, 2.8rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .faq-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 28px;
+    }
+
+    .faq-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-num {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--pink-soft);
+    }
+
+    .faq-card h4 {
+      font-family: var(--mono);
+      font-size: 1rem;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .faq-card p {
+      font-size: 0.875rem;
+      color: var(--green);
+      line-height: 1.55;
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--bg-deep);
+      border-top: 2px solid var(--border);
+      padding: 40px 24px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      font-weight: 700;
+    }
+
+    .footer-links a:hover {
+      color: var(--pink-soft);
+    }
+
+    /* Responsive */
+    @media (max-width: 1080px) {
+      .about-card,
+      .collab-grid,
+      .workbench-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .dossier-panel {
+        position: static;
+      }
+
+      .faq-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .main-nav,
+      .header-right {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .hero {
+        padding: 112px 0 56px;
+      }
+
+      .masonry-grid,
+      .collab-photos-2 {
+        grid-template-columns: 1fr;
+      }
+
+      .about-media img {
+        height: 320px;
+      }
+
+      .form-panel,
+      .faq-section,
+      .supernova-banner {
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header fijo -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#inicio" class="brand" aria-label="STARCÓTICA Inicio">
+        <img src="img/logo-starcotica.svg" alt="Logotipo STARCÓTICA">
+      </a>
+
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a href="#inicio" class="active">INICIO / 01</a>
+        <a href="#portafolio">PORTAFOLIO / 02</a>
+        <a href="#contacto">CONTACTO / 03</a>
+      </nav>
+
+      <div class="header-right">
+        <span class="avail-badge">
+          <span class="avail-dot" aria-hidden="true"></span>
+          AVAILABLE FOR COMMISSIONS ✦
+        </span>
+        <a href="#contacto" class="btn btn-pink header-cta">PEDIR COTIZACIÓN</a>
+      </div>
+
+      <button class="menu-toggle" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Menú móvil">
+      <a href="#inicio">INICIO / 01</a>
+      <a href="#portafolio">PORTAFOLIO / 02</a>
+      <a href="#contacto">CONTACTO / 03</a>
+      <a href="#contacto" class="btn btn-pink">PEDIR COTIZACIÓN</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- 1. HERO CÓSMICO -->
+    <section id="inicio" class="hero">
+      <div class="container">
+        <h1 class="hero-title">
+          <span class="word-green">CAOS</span>
+          <span class="word-pink">VISUAL,</span><br>
+          <span class="word-grad">✦ EXPRESIÓN</span><br>
+          <span>&amp;</span>
+          <span class="word-neon">EXPERIMENTACIÓN</span>
+        </h1>
+
+        <div class="hero-bottom-row">
+          <div class="manifesto-box">
+            <p>Un espacio para explorar, crear y transformar ideas en imágenes, objetos y experiencias visuales.</p>
+          </div>
+          <a href="#contacto" class="btn btn-pink">PEDIR COTIZACIÓN INMEDIATA</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span>FOTOGRAFÍA EDITORIAL</span><span class="marquee-star">★</span>
+        <span>DIRECCIÓN DE ARTE</span><span class="marquee-star">★</span>
+        <span>VIDEO EXPERIMENTAL</span><span class="marquee-star">★</span>
+        <span>BRAND IDENTITY</span><span class="marquee-star">★</span>
+        <span>RAW COLLAGE</span><span class="marquee-star">★</span>
+        <span>FOTOGRAFÍA EDITORIAL</span><span class="marquee-star">★</span>
+        <span>DIRECCIÓN DE ARTE</span><span class="marquee-star">★</span>
+        <span>VIDEO EXPERIMENTAL</span><span class="marquee-star">★</span>
+        <span>BRAND IDENTITY</span><span class="marquee-star">★</span>
+        <span>RAW COLLAGE</span><span class="marquee-star">★</span>
+      </div>
+    </div>
+
+    <!-- ¿QUIÉN ES STARCÓTICA? -->
+    <section class="section">
+      <div class="container">
+        <h2 class="section-title-lg">¿QUIÉN ES STARCÓTICA?</h2>
+
+        <!-- Sobre mí -->
+        <article class="about-card">
+          <div class="about-media">
+            <img src="img/foto-sobre-mi.webp" alt="Fanny Valenzuela — Diseñadora gráfica y creadora visual">
+            <span class="name-stamp">FANNY VALENZUELA</span>
+          </div>
+
+          <div class="about-info">
+            <div>
+              <span class="role-tag">DISEÑADORA GRÁFICA</span>
+              <span class="file-kicker">01 // FILE</span>
+              <h3>SOBRE MÍ</h3>
+              <p>Soy una creadora visual interesada en explorar diferentes disciplinas y lenguajes artísticos.</p>
+              <p>Mi trabajo abarca el diseño gráfico, la fotografía, el audiovisual y las artes plásticas, experimentando con distintas técnicas, materiales y formas de expresión.</p>
+            </div>
+            <a href="#portafolio" class="btn btn-pink">VER PORTAFOLIO</a>
+          </div>
+        </article>
+
+        <!-- Colaboraciones destacadas -->
+        <div class="collab-grid">
+          <article class="collab-card">
+            <div class="collab-meta">
+              <span class="badge-box">2026 // FOTOGRAFÍA EN CONCIERTO</span>
+              <span style="color:var(--green);">[ ARCHIVE COLABORACIÓN ]</span>
+            </div>
+            <h3>STARCÓTICA X CHIRIPA</h3>
+            <p>Participación en festival de música Chiripa 2026. Colaboración mediante Instagram con CHIRIPA, CAST IN LEAD, MAR DE JAPÓN, LA MENOR, TRAMPA PARA HADAS y GRITO DE EXCLAMACIÓN.</p>
+            <div class="collab-photos-2">
+              <div class="collab-photo-item">
+                <img src="img/grito-exclamacion.webp" alt="Grito de Exclamación en concierto">
+                <span class="photo-label pink">GRITO DE EXCLAMACIÓN</span>
+              </div>
+              <div class="collab-photo-item">
+                <img src="img/cast-in-lead.jpg" alt="Cast in Lead en concierto">
+                <span class="photo-label green">CAST IN LEAD</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="collab-card alt">
+            <div class="collab-meta">
+              <span class="badge-box light">2025 // MURAL</span>
+            </div>
+            <h3>STARCÓTICA X IMJU</h3>
+            <p>Participación grupal en creación de mural del Día de Muertos en colaboración con el colectivo Sirenas Negras y el IMJU.</p>
+            <img class="mural-img" src="img/mural-imju.webp" alt="Mural del Día de Muertos Starcótica x IMJU">
+          </article>
+        </div>
+
+        <div class="supernova-banner">
+          <div>
+            <span class="role-tag" style="background:var(--pink-soft);color:var(--pink-ink);">NEXT BIG THING</span>
+            <span style="color:var(--blue);font-size:0.75rem;font-weight:700;margin-left:8px;">// NO TE QUEDES EN BLANCO</span>
+            <h2>TU idea puede ser parte de este archivo.</h2>
+            <p>Cada proyecto abre nuevas posibilidades de experimentación y creación.</p>
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <a href="#contacto" class="btn btn-pink">CONTACTAR</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. PORTAFOLIO / ARCHIVO VISUAL -->
+    <section id="portafolio" class="portfolio">
+      <div class="container">
+        <div class="portfolio-head">
+          <h2>ARCHIVO VISUAL</h2>
+          <div class="portfolio-sub">// COLABORACIONES Y PROYECTOS ✦</div>
+          <p class="portfolio-desc">
+            Una recopilación de proyectos personales, colaboraciones y exploraciones creativas. Cada pieza representa una búsqueda visual distinta, desde la construcción de imágenes hasta la experimentación con materiales y medios.
+          </p>
+
+          <div class="filter-row" role="group" aria-label="Filtrar proyectos">
+            <button type="button" class="filter-btn active" data-filter="todos">[TODOS (06)]</button>
+            <button type="button" class="filter-btn" data-filter="foto">[FOTOGRAFÍA EDITORIAL]</button>
+            <button type="button" class="filter-btn" data-filter="video">[VIDEO &amp; FILM]</button>
+            <button type="button" class="filter-btn" data-filter="branding">[IDENTIDAD &amp; BRANDING]</button>
+            <button type="button" class="filter-btn" data-filter="arte">[ESCULTURA &amp; ARTE]</button>
+          </div>
+
+          <div class="search-box">
+            <label for="archive-search" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Buscar proyecto</label>
+            <input id="archive-search" type="search" placeholder="BUSCAR POR CLIENTE, TÉCNICA O VIBE...">
+          </div>
+        </div>
+
+        <div class="workbench-grid">
+          <div class="masonry-grid">
+            <!-- Proyecto 1 -->
+            <article class="archive-card" data-category="foto" data-search="fotografia editorial estudio composicion iluminacion">
+              <div class="archive-thumb">
+                <img src="img/foto-editorial.webp" alt="Fotografía editorial">
+              </div>
+              <div class="archive-body">
+                <span class="archive-kicker">#FOTOGRAFÍA // 2024</span>
+                <h3>FOTOGRAFÍA EDITORIAL</h3>
+                <p>Exploración de la fotografía de estudio y editorial mediante la composición, iluminación y construcción de imágenes con una intención estética.</p>
+                <button type="button" class="inspect-btn"
+                  data-title="FOTOGRAFÍA EDITORIAL"
+                  data-img="img/foto-editorial.webp"
+                  data-tag="editorial"
+                  data-ref="REF: FOTO-2024-ED"
+                  data-client="ESTUDIO STARCÓTICA"
+                  data-year="2024"
+                  data-role="Dirección &amp; Foto"
+                  data-tools="LIGHTROOM / ESTUDIO">
+                  VER DETALLES →
+                </button>
+              </div>
+            </article>
+
+            <!-- Proyecto 2 -->
+            <article class="archive-card" data-category="foto" data-search="fotografia concierto chiripa mar de japon festival">
+              <div class="archive-thumb">
+                <img src="img/foto-concierto.webp" alt="Fotografía en concierto — Mar de Japón">
+              </div>
+              <div class="archive-body">
+                <span class="archive-kicker">#CHIRIPA // 2026</span>
+                <span class="archive-sub">ARTISTA: MAR DE JAPÓN</span>
+                <h3>FOTOGRAFÍA EN CONCIERTO</h3>
+                <p>Registro fotográfico de presentaciones musicales, festivales y conciertos.</p>
+                <button type="button" class="inspect-btn"
+                  data-title="MAR DE JAPÓN // CHIRIPA"
+                  data-img="img/foto-concierto.webp"
+                  data-tag="concierto"
+                  data-ref="REF: CHIRIPA-2026"
+                  data-client="FESTIVAL CHIRIPA"
+                  data-year="2026"
+                  data-role="Fotógrafa Oficial"
+                  data-tools="CÁMARA / COLOR">
+                  VER DETALLES →
+                </button>
+              </div>
+            </article>
+
+            <!-- Proyecto 3 -->
+            <article class="archive-card" data-category="video" data-search="videoclip mar luna direccion fotografia audiovisual">
+              <div class="archive-thumb">
+                <img src="img/videoclip-marluna.webp" alt="Producción de videoclip Mar Luna">
+              </div>
+              <div class="archive-body">
+                <span class="archive-kicker">#VIDEOCLIP // 2026</span>
+                <span class="archive-sub">ARTISTA: MAR LUNA</span>
+                <h3>PRODUCCIÓN DE VIDEOCLIP</h3>
+                <p>Participación en proyectos musicales desde la dirección de fotografía, explorando la narrativa visual mediante la cámara, la composición y la iluminación.</p>
+                <button type="button" class="inspect-btn"
+                  data-title="MAR LUNA // VIDEOCLIP"
+                  data-img="img/videoclip-marluna.webp"
+                  data-tag="videoclip"
+                  data-ref="REF: MV-2026-ML"
+                  data-client="MAR LUNA"
+                  data-year="2026"
+                  data-role="Dir. Fotografía"
+                  data-tools="ADOBE PREMIERE">
+                  VER DETALLES →
+                </button>
+              </div>
+            </article>
+
+            <!-- Proyecto 4 -->
+            <article class="archive-card" data-category="arte" data-search="ceramica escultura piezas tridimensionales manual">
+              <div class="archive-thumb">
+                <img src="img/ceramica.webp" alt="Piezas de cerámica artesanal">
+              </div>
+              <div class="archive-body">
+                <span class="archive-kicker">#ESCULTURA // 2026</span>
+                <h3>CERÁMICA</h3>
+                <p>Creación de piezas tridimensionales mediante la exploración de materiales, formas y procesos manuales.</p>
+                <button type="button" class="inspect-btn"
+                  data-title="CERÁMICA EXPERIMENTAL"
+                  data-img="img/ceramica.webp"
+                  data-tag="escultura"
+                  data-ref="REF: CER-2026"
+                  data-client="OBRA PERSONAL"
+                  data-year="2026"
+                  data-role="Modelado &amp; Esmalte"
+                  data-tools="ARCILLA / HORNO">
+                  VER DETALLES →
+                </button>
+              </div>
+            </article>
+
+            <!-- Proyecto 5 -->
+            <article class="archive-card" data-category="branding" data-search="marca de ropa sr del cassette branding identidad logotipo">
+              <div class="archive-thumb">
+                <img src="img/marca-ropa.webp" alt="Marca de ropa Sr. del Cassette">
+              </div>
+              <div class="archive-body">
+                <span class="archive-kicker">#BRAND // DESDE 2023</span>
+                <span class="archive-sub">MARCA: SR. DEL CASSETTE</span>
+                <h3>MARCA DE ROPA</h3>
+                <p>Desarrollo de identidad visual para una marca de ropa, incluyendo diseño de logotipo, aplicaciones gráficas y creación de distintas colecciones.</p>
+                <button type="button" class="inspect-btn"
+                  data-title="SR. DEL CASSETTE"
+                  data-img="img/marca-ropa.webp"
+                  data-tag="branding"
+                  data-ref="REF: BRD-2023-SDC"
+                  data-client="SR. DEL CASSETTE"
+                  data-year="2023 - 2026"
+                  data-role="Identidad &amp; Gráfica"
+                  data-tools="ILLUSTRATOR / SERIGRAFÍA">
+                  VER DETALLES →
+                </button>
+              </div>
+            </article>
+
+            <!-- Proyecto 6 -->
+            <article class="archive-card" data-category="video" data-search="cineminuto produccion audiovisual guion edicion">
+              <div class="archive-thumb">
+                <img src="img/cineminuto.webp" alt="Cineminuto — Producción audiovisual">
+              </div>
+              <div class="archive-body">
+                <span class="archive-kicker">#PRODUCCIÓN AUDIOVISUAL // 2024</span>
+                <h3>CINEMINUTO</h3>
+                <p>Proyecto audiovisual que abarca el desarrollo de la idea, escritura del guion, grabación y edición en formato breve.</p>
+                <button type="button" class="inspect-btn"
+                  data-title="CINEMINUTO // CORTOMETRAJE"
+                  data-img="img/cineminuto.webp"
+                  data-tag="audiovisual"
+                  data-ref="REF: CINE-2024"
+                  data-client="PROYECTO DE AUTOR"
+                  data-year="2024"
+                  data-role="Guion, Dirección &amp; Montaje"
+                  data-tools="ADOBE PREMIERE">
+                  VER DETALLES →
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Panel lateral Vista Rápida -->
+          <aside class="dossier-panel" aria-label="Inspector de proyecto">
+            <div class="dossier-top">
+              <span style="color:var(--pink-soft);">● VISTA RÁPIDA // ACTIVO</span>
+              <span style="color:var(--blue);">ID: STRC-089</span>
+            </div>
+
+            <img id="dossier-img" class="dossier-img" src="img/videoclip.webp" alt="BOAGH // OLIVIA RODRIGO">
+
+            <div class="dossier-tags">
+              <span id="dossier-tag" class="dossier-pill">videoclip</span>
+              <span id="dossier-ref" style="color:var(--green);">REF: NOC-2024-VOG</span>
+            </div>
+
+            <h3 id="dossier-title">BOAGH // OLIVIA RODRIGO</h3>
+
+            <div class="spec-table">
+              <div class="spec-row"><span class="spec-key">CLIENTE:</span><span id="dossier-client">PROYECTO ESCOLAR</span></div>
+              <div class="spec-row"><span class="spec-key">AÑO:</span><span id="dossier-year">2026</span></div>
+              <div class="spec-row"><span class="spec-key">ROL:</span><span id="dossier-role">Dir. Fotografía</span></div>
+              <div class="spec-row"><span class="spec-key">HERRAMIENTAS:</span><span id="dossier-tools" style="color:var(--pink-soft);">ADOBE PREMIERE</span></div>
+            </div>
+
+            <a href="#contacto" class="btn btn-pink" style="width:100%;">COTIZAR PROYECTO SIMILAR</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CONTACTO & FAQ -->
+    <section id="contacto" class="contact">
+      <div class="container">
+        <div class="contact-hero">
+          <span class="role-tag">03 // CONTACTO DIRECTO</span>
+          <h2>CONECTEMOS A TRAVÉS DE IDEAS</h2>
+          <p class="contact-lead">
+            ¿Tienes una idea, una propuesta o te interesa colaborar? Me interesa conectar con personas y proyectos que busquen explorar nuevas posibilidades creativas. Este espacio está abierto para compartir propuestas, intercambiar ideas y crear algo en conjunto.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div>
+            <div class="wa-banner">
+              <span style="font-size:0.75rem;font-weight:700;">RESPUESTA &lt; 2H</span>
+              <h3>ENLACE DIRECTO POR WHATSAPP</h3>
+              <p style="color:var(--pink-ink);font-weight:700;">chatea directo</p>
+              <a href="https://wa.me/526693257181" target="_blank" rel="noopener noreferrer" class="wa-link-btn">
+                +52 669 325 7181 →
+              </a>
+            </div>
+
+            <div class="coord-card">
+              <div style="color:var(--blue);font-size:0.75rem;font-weight:700;">● 2 SLOTS DISPONIBLES ESTE MES</div>
+
+              <div>
+                <div style="color:var(--green);font-size:0.75rem;font-weight:700;margin-bottom:6px;">// CANAL GENERAL DE BRIEF</div>
+                <div class="copy-row">
+                  <span id="email-copy-target" style="font-size:0.9375rem;">starcotica@gmail.com</span>
+                  <button type="button" class="copy-btn" id="copy-email-btn">COPIAR</button>
+                </div>
+              </div>
+
+              <div>
+                <div style="color:var(--green);font-size:0.75rem;font-weight:700;margin-bottom:8px;">// MISIÓN &amp; ESPECIALIDAD</div>
+                <div class="spec-badges">
+                  <span class="spec-badge">[ CAMPAÑAS VIDEO ]</span>
+                  <span class="spec-badge">[ FOTO EDITORIAL ]</span>
+                  <span class="spec-badge">[ BRANDING ]</span>
+                  <span class="spec-badge">[ PRODUCCIÓN AD ]</span>
+                </div>
+              </div>
+
+              <div style="padding:14px;background:var(--card-2);">
+                <div style="font-weight:700;margin-bottom:4px;">✦ MANIFIESTO VISUAL</div>
+                <div style="color:var(--green);font-size:0.8125rem;">Sin plantillas aburridas. Cero mediocridad corporativa.</div>
+              </div>
+            </div>
+
+            <div class="sticker-note">✦ FACTURACIÓN DISPONIBLE (SAT / INVOICE INTERNACIONAL) ✦</div>
+          </div>
+
+          <!-- Formulario Formspree -->
+          <div class="form-panel">
+            <span style="color:var(--pink-soft);font-size:0.75rem;font-weight:700;">// 01. IDENTIFICACIÓN</span>
+            <h3>CONFIGURA TU PROYECTO</h3>
+            <p>Completa los parámetros para generar una cotización formal y desglose de tiempos en menos de 24 horas.</p>
+
+            <!-- IMPORTANTE PARA FANNY:
+                 Cambia "TU_CODIGO" por tu código real de Formspree (por ejemplo: https://formspree.io/f/abcd1234)
+                 para que las cotizaciones lleguen a starcotica@gmail.com -->
+            <form class="brief-form" action="https://formspree.io/f/TU_CODIGO" method="POST">
+              <div class="field">
+                <label for="nombre">¿Quién eres o qué marca? *</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ej. Alex Vance // Neon Studio" required>
+              </div>
+
+              <div class="field">
+                <label for="correo">Tu correo electrónico *</label>
+                <input type="email" id="correo" name="correo" placeholder="alex@neonrebel.com" required>
+              </div>
+
+              <fieldset class="proposal-fieldset">
+                <legend class="field-legend">// 02. Tipo de propuesta (elige uno o varios)</legend>
+                <div class="proposal-chips">
+                  <label class="chip-check">
+                    <input type="checkbox" name="tipo[]" value="Fotografía Editorial" checked>
+                    <span>[ FOTOGRAFÍA EDITORIAL ] ✦</span>
+                  </label>
+                  <label class="chip-check">
+                    <input type="checkbox" name="tipo[]" value="Video / Spot Comercial">
+                    <span>[ VIDEO / SPOT COMERCIAL ] ✦</span>
+                  </label>
+                  <label class="chip-check">
+                    <input type="checkbox" name="tipo[]" value="Colaboración Artística">
+                    <span>[ COLABORACIÓN ARTÍSTICA ] ✦</span>
+                  </label>
+                  <label class="chip-check">
+                    <input type="checkbox" name="tipo[]" value="Branding">
+                    <span>[ BRANDING ] ✦</span>
+                  </label>
+                  <label class="chip-check">
+                    <input type="checkbox" name="tipo[]" value="Otro">
+                    <span>[ OTRO ] ✦</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <div class="field">
+                <label for="idea">Cuéntame tu idea (brief / fechas / links) *</label>
+                <textarea id="idea" name="idea" placeholder="Describe el concepto, locaciones requeridas, fechas de entrega deseadas o añade un enlace a tu Drive..." required></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-pink" style="width:100%;">ENVIAR COTIZACIÓN →</button>
+            </form>
+          </div>
+        </div>
+
+        <!-- FAQ -->
+        <div class="faq-section">
+          <h3>PREGUNTAS ✦ FRECUENTES</h3>
+          <p style="color:var(--green);">Respuestas transparentes. Todo lo que agencias, productoras y fundadores necesitan saber antes de iniciar.</p>
+
+          <div class="faq-grid">
+            <article class="faq-card">
+              <span class="faq-num">[ FAQ_01 ] ✦</span>
+              <h4>¿CÓMO FUNCIONA EL PROCESO DE PRODUCCIÓN DE VIDEO Y FOTO?</h4>
+              <p>Partimos de un Concept Board y guion técnico. Cubrimos casting, set design, rodaje multi-cámara o set fotográfico, y postproducción con color grading y diseño sonoro.</p>
+            </article>
+
+            <article class="faq-card">
+              <span class="faq-num">[ FAQ_02 ] ✦</span>
+              <h4>¿QUÉ TIPO DE PROYECTOS REALIZAS?</h4>
+              <p>Trabajo con diferentes disciplinas creativas, incluyendo diseño gráfico, fotografía, audiovisual, ilustración y experimentación artística con herramientas digitales y tradicionales.</p>
+            </article>
+
+            <article class="faq-card">
+              <span class="faq-num">[ FAQ_03 ] ✦</span>
+              <h4>¿CUÁLES SON LOS TIEMPOS DE ENTREGA Y PAGOS?</h4>
+              <p>Estructura transparente: 50% anticipo al confirmar la fecha de grabación, sesión o inicio de diseño, y 50% contra entrega de másters finales.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div>
+        <strong style="color:var(--text);">STARCÓTICA</strong> — ALL VISUAL RIGHTS UNLEASHED<br>
+        <span>FOTOGRAFÍA // PRODUCCIÓN AUDIOVISUAL // ARTE EXPERIMENTAL</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="https://wa.me/526693257181" target="_blank" rel="noopener noreferrer">+52 669 325 7181</a>
+        <span>✦</span>
+        <a href="https://www.instagram.com/starcotica/" target="_blank" rel="noopener noreferrer">@starcotica</a>
+        <span>✦</span>
+        <a href="mailto:starcotica@gmail.com">starcotica@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Menú móvil
+    const menuBtn = document.querySelector('.menu-toggle');
+    const mobileNav = document.getElementById('mobile-nav');
+    if (menuBtn && mobileNav) {
+      menuBtn.addEventListener('click', () => {
+        const isOpen = mobileNav.classList.toggle('open');
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+      mobileNav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          mobileNav.classList.remove('open');
+          menuBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
+
+    // Filtros y búsqueda en el archivo visual
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const archiveCards = document.querySelectorAll('.archive-card');
+    const searchInput = document.getElementById('archive-search');
+    let activeCat = 'todos';
+
+    function updateArchive() {
+      const q = (searchInput.value || '').trim().toLowerCase();
+      archiveCards.forEach(card => {
+        const catOk = activeCat === 'todos' || card.dataset.category === activeCat;
+        const textOk = !q || (card.dataset.search || '').includes(q);
+        card.classList.toggle('hidden-card', !(catOk && textOk));
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeCat = btn.dataset.filter;
+        updateArchive();
+      });
+    });
+
+    searchInput.addEventListener('input', updateArchive);
+
+    // Inspector Vista Rápida
+    document.querySelectorAll('.inspect-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('dossier-img').src = btn.dataset.img;
+        document.getElementById('dossier-img').alt = btn.dataset.title;
+        document.getElementById('dossier-title').textContent = btn.dataset.title;
+        document.getElementById('dossier-tag').textContent = btn.dataset.tag;
+        document.getElementById('dossier-ref').textContent = btn.dataset.ref;
+        document.getElementById('dossier-client').textContent = btn.dataset.client;
+        document.getElementById('dossier-year').textContent = btn.dataset.year;
+        document.getElementById('dossier-role').textContent = btn.dataset.role;
+        document.getElementById('dossier-tools').textContent = btn.dataset.tools;
+      });
+    });
+
+    // Copiar correo
+    const copyBtn = document.getElementById('copy-email-btn');
+    const emailTarget = document.getElementById('email-copy-target');
+    if (copyBtn && emailTarget) {
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(emailTarget.textContent.trim());
+          copyBtn.textContent = 'COPIADO ✓';
+          setTimeout(() => { copyBtn.textContent = 'COPIAR'; }, 2000);
+        } catch {
+          copyBtn.textContent = 'COPIAR';
+        }
+      });
+    }
+
+    // Respaldo visual de checkboxes
+    document.querySelectorAll('.chip-check input').forEach(input => {
+      const sync = () => input.parentElement.classList.toggle('checked', input.checked);
+      sync();
+      input.addEventListener('change', sync);
+    });
+  </script>
+</body>
+</html>
